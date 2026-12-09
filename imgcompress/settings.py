@@ -24,10 +24,26 @@ SECRET_KEY = 'django-insecure-9w1(i^rcvs7e*=%*c3t(d((egv44^%ru_!9l_h1g9bus0!q2=4
 
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
+import os
 
-ALLOWED_HOSTS = ['imgcompress-6oxa.onrender.com', 'localhost', '127.0.0.1']
+ALLOWED_HOSTS = [
+    "localhost",
+    "127.0.0.1",
+    "imgcompress-3.onrender.com",
+]
 
+render_host = os.environ.get("RENDER_EXTERNAL_HOSTNAME")
+if render_host and render_host not in ALLOWED_HOSTS:
+    ALLOWED_HOSTS.append(render_host)
 
+CSRF_TRUSTED_ORIGINS = [
+    "https://imgcompress-3.onrender.com",
+]
+
+if render_host:
+    origin = f"https://{render_host}"
+    if origin not in CSRF_TRUSTED_ORIGINS:
+        CSRF_TRUSTED_ORIGINS.append(origin)
 # Application definition
 
 INSTALLED_APPS = [
