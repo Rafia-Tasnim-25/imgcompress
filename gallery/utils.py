@@ -1,6 +1,5 @@
 from io import BytesIO
 from pathlib import Path
-from django.core.files.base import ContentFile
 from PIL import Image, ImageOps
 
 
@@ -9,9 +8,9 @@ def compress_image(
     filename: str | None = None,
     max_width: int = 1600,
     max_height: int = 1600,
-    quality: int = 100,
+    quality: int = 85,
     output_format: str = "WEBP",
-) -> ContentFile:
+) -> BytesIO:
     img = Image.open(uploaded_file)
     img = ImageOps.exif_transpose(img)
 
@@ -37,5 +36,6 @@ def compress_image(
     buffer.seek(0)
 
     ext = "jpg" if fmt == "JPEG" else fmt.lower()
-    base_name = Path(filename).stem if filename else Path(uploaded_file.name).stem
-    return ContentFile(buffer.read(), name=f"{base_name}.{ext}")
+    source_name = filename or getattr(uploaded_file, "name", "image")
+    buffer.name = f"{Path(source_name).stem}.{ext}"
+    return buffer

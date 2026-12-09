@@ -1,8 +1,6 @@
 from django import forms
-from .models import Photo
 
 
-class PhotoUploadForm(forms.ModelForm):
-    class Meta:
-        model = Photo
-        fields = ["title", "image"]
+class ImageCompressForm(forms.Form):
+    title = forms.CharField(max_length=120, required=False)
+    image = forms.ImageField()
